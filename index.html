@@ -71,18 +71,24 @@
 
         .iframe-container {
             width: 100%;
-            aspect-ratio: 16 / 9;
-            margin-top: 15px;
             border-radius: 12px;
             margin: 20px 0;
             overflow: hidden;
+            background: transparent;
+        }
+        .video-ratio {
+            aspect-ratio: 16 / 9;
             background: #000;
+        }
+        .spotify-ratio {
+            height: 352px;
         }
 
         .iframe-container iframe {
             width: 100%;
             height: 100%;
             border: none;
+            display: block;
         }
 
         details {
@@ -152,7 +158,7 @@
 
     <header>
         <h1>IV of Spades</h1>
-        <p style="letter-spacing: 2px;">A Filipino rock band from Metro Manila</p>
+        <p style="letter-spacing: 2px;">A Filipino rock band from Manila</p>
     </header>
 
     <div class="container">
@@ -164,17 +170,17 @@
             </p>
             <img src="https://billboardphilippines.com/wp-content/uploads/2025/07/ivos-ftr-2.webp" alt="IV of Spades band photo" />
         </section>
-
+        <!--latest track naman to-->
         <section>
             <h2>Listen to Our New Track</h2>
-            <div class="iframe-container">
+            <div class="iframe-container spotify-ratio">
                 <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/26DcgZg9O6YCUVuRukGGhQ?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
             </div>
         </section>
 
         <section>
             <h2>Latest Music Video</h2>
-            <div class="iframe-container">
+            <div class="iframe-container video-ratio">
                 <div style="position: relative; padding-bottom: 56.25%; height: 0;">
                     <iframe width="560" height="315" src="https://www.youtube.com/embed/5yHaatld7rY?si=6f4vh3xlGOk0n3-4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                 </div>
@@ -187,7 +193,7 @@
                 <summary>Andalucia! (2025) - Click to Listen</summary>
                 <div class="album-content">
                     <p>Listen to the full album below:</p>
-                    <div class="iframe-container">
+                    <div class="iframe-container spotify-ratio">
                         <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/album/3rK5A6he7WDayWPDm3ttSh?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
                 </div>
             </details>
@@ -196,7 +202,7 @@
                 <summary>CLAPCLAPCLAP! (2020) - Click to Listen</summary>
                 <div class = "album-content">
                     <p>Listen to the full album below:</p>
-                <div class = "iframe-container">
+                <div class = "iframe-container spotify-ratio">
                     <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/album/3mSXbOgvPjr4BpAGG3DdxL?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
                 </div>
             </details>
