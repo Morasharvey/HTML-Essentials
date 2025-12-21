@@ -3,146 +3,226 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>IV of Spades</title>
+    <title>IV of Spades | Official Fan Page</title>
     <style>
+        :root {
+            --primary-red: #d42d2d;
+            --dark-red: #a31d1d;
+            --off-white: #f0f0f0;
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            margin: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
             line-height: 1.6;
-            background-color: #d42d2d;
-            color: #f0f0f0;
+            background-color: var(--primary-red);
+            color: var(--off-white);
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.2));
+            margin-bottom: 30px;
         }
 
         h1 {
-            color: #f0f0f0;
-            font-size: 2.5em;
-            margin-bottom: 0.2em;
+            font-size: 3.5em;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 5px;
         }
 
         h2 {
-            color: #e0e0e0;
+            color: var(--off-white);
             font-size: 1.8em;
-            margin-top: 1em;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-            
-        }
-        p {
-            font-size: 1.1em;
+            border-left: 5px solid white;
+            padding-left: 15px;
+            margin-top: 2em;
         }
 
-        a {
-            color: #fff;
-            font-weight: bold;
+        section {
+            background: var(--glass);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
         }
 
         img {
             max-width: 100%;
             height: auto;
             border-radius: 10px;
-            margin-top: 20px;
-            box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+            margin: 20px 0;
+            transition: transform 0.3s ease;
+        }
+
+        img:hover {
+            transform: scale(1.02);
         }
 
         .iframe-container {
             width: 100%;
-            margin-top: 15px;
             border-radius: 12px;
             overflow: hidden;
+            margin: 20px 0;
+            background: #000;
         }
 
-        .iframe-container iframe {
-            width: 50%;
-            height: 300px;
+        iframe {
+            width: 100%;
             border: none;
+        }
+
+        details {
+            background: rgba(0,0,0,0.2);
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        summary {
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        input, textarea {
+            padding: 12px;
+            margin-top: 8px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: none;
+            background: var(--off-white);
+            font-size: 1em;
+        }
+
+        input[type="submit"] {
+            background-color: #222;
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #444;
+        }
+
+        a {
+            color: #ffeb3b;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        a:hover {
+            opacity: 0.7;
+        }
+
+        .social-links a {
+            display: inline-block;
+            margin-right: 15px;
+            background: white;
+            color: var(--primary-red);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
         }
     </style>
 </head>
 <body>
+
     <header>
         <h1>IV of Spades</h1>
-        <h2>A Filipino rock band from Metro Manila</h2>
+        <p style="letter-spacing: 2px;">A Filipino rock band from Metro Manila</p>
     </header>
 
-    <section>
-        <p>
-            Consisting of vocalist, bassist, and keyboardist <strong>Zild Benitez</strong>, vocalist and lead guitarist <strong>Blaster Silonga</strong>, backing vocalist and drummer <strong>Badjao De Castro</strong>, and vocalist and rhythm guitarist <strong>Unique Salonga</strong>.
-        </p>
-        <img src="https://billboardphilippines.com/wp-content/uploads/2025/07/ivos-ftr-2.webp" alt="IV of Spades band photo" />
-    </section>
-    <!--eto yung sa pang new track-->
-    <section>
-        <h2>Listen to Our New Track</h2>
-        <div class="iframe-container">
-            <iframe 
-                src="https://open.spotify.com/embed/track/4dnk82CNAgQvINdXSGkieH?utm_source=generator" 
-                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
-                loading="lazy"
-                title="IV of Spades - Aura (Spotify Player)">
-            </iframe>
-        </div>
-    </section>
-    <!-- Eto naman for the latest Music Video-->
-     <section>
-        <h2> Watch Our Latest Music Video </h2>
-        <div class = "iframe-container">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/5yHaatld7rY?si=6f4vh3xlGOk0n3-4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>>
-        </div>
-     </section>
-    <section>
-        <h2> Discography </h2>
-        <details>
-            <summary> Andalucia! (2025) - Click to Listen </summary>
-            <div class = "album-content">
-                <p> Select track to play and Listen to the full album below:</p>
-                <div class = "iframe-container">
-                    <iframe
-                    src="https://open.spotify.com/embed/album/3rK5A6he7WDayWPDm3ttSh?utm_source=generator" 
-                    frameBorder="0" 
-                    allowfullscreen="" 
-                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
-                    loading="lazy">
-                    </iframe>
+    <div class="container">
+        
+        <section>
+            <h2>The Band</h2>
+            <p>
+                Consisting of vocalist, bassist, and keyboardist <strong>Zild Benitez</strong>, vocalist and lead guitarist <strong>Blaster Silonga</strong>, backing vocalist and drummer <strong>Badjao De Castro</strong>, and vocalist and rhythm guitarist <strong>Unique Salonga</strong>.
+            </p>
+            <img src="https://billboardphilippines.com/wp-content/uploads/2025/07/ivos-ftr-2.webp" alt="IV of Spades band photo" />
+        </section>
 
-                </div>
-                <div class = "iframe-container">
-                    <
+        <section>
+            <h2>Listen to Our New Track</h2>
+            <div class="iframe-container">
+                <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/26DcgZg9O6YCUVuRukGGhQ?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+        </section>
+
+        <section>
+            <h2>Latest Music Video</h2>
+            <div class="iframe-container">
+                <div style="position: relative; padding-bottom: 56.25%; height: 0;">
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/5yHaatld7rY?si=6f4vh3xlGOk0n3-4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                 </div>
             </div>
-        </details>
-    </section>
-      <section>
-        <h2>Learn More</h2>
-        <p>
-            For more information about IV of Spades, visit their 
-            <a href="https://en.wikipedia.org/wiki/IV_of_Spades" target="_blank" rel="noopener noreferrer">
-                Wikipedia page
-            </a>.
-        </p>
-      </section>
-      <section>
-        <h2>
-            Follow Us on Social Media</h2>
-            <p>
-            Stay updated with our latest news and releases:
-            <br>
-            <a href="https://www.facebook.com/IVofSpades" target="_blank" rel="noopener noreferrer">Facebook</a><br>
-            <a href="https://www.instagram.com/ivofspades/" target="_blank" rel="noopener noreferrer">Instagram</a><br>
-            <a href="https://twitter.com/ivofspades" target="_blank" rel="noopener noreferrer">Twitter</a>
-            </p>
-      </section>
-      <section>
-        <h2> Contact Us </h2>
-        <form>
-            <label for="name">Name:</label><br />
-            <input type="text" id="name" name="name" /><br />
-            <label for="email">Email:</label><br />
-            <input type="email" id="email" name="email" /><br />
-            <label for="subject">Subject:</label><br />
-            <input type="text" id="subject" name="subject" /><br />
-            <label for="message">Message:</label><br />
-            <textarea id="message" name="message"></textarea
-            ><br />
-            <input type="submit" value="Send" />
-      </section>
-</body>
+        </section>
+
+        <section>
+            <h2>Discography</h2>
+            <details>
+                <summary>Andalucia! (2025) - Click to Listen</summary>
+                <div class="album-content">
+                    <p>Listen to the full album below:</p>
+                    <div class="iframe-container">
+                        <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/album/3rK5A6he7WDayWPDm3ttSh?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                </div>
+            </details>
+            <!--2nd album naman to-->
+            <details>
+                <summary>CLAPCLAPCLAP! (2020) - Click to Listen</summary>
+                <div class = "album-content">
+                    <p>Listen to the full album below:</p>
+                <div class = "iframe-container">
+                    <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/album/3mSXbOgvPjr4BpAGG3DdxL?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                </div>
+            </details>
+        </section>
+
+        <section>
+            <h2>Follow Us</h2>
+            <div class="social-links">
+                <a href="https://www.facebook.com/IVofSpades" target="_blank">Facebook</a>
+                <a href="https://www.instagram.com/ivofspades/" target="_blank">Instagram</a>
+                <a href="https://twitter.com/ivofspades" target="_blank">Twitter</a>
+            </div>
+            <p style="margin-top:20px">Explore more on <a href="https://en.wikipedia.org/wiki/IV_of_Spades" target="_blank">Wikipedia</a>.</p>
+        </section>
+
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <form>
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="Your Name" required />
+                
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="Your Email" required />
+                
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" placeholder="Write something..."></textarea>
+                
+                <input type="submit" value="Send Message" />
+            </form>
+        </section>
+
+    </div> </body>
 </html>
