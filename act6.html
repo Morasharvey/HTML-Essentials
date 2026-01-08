@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VALORANT // Protocol Locator</title>
+    <link rel="icon" href="https://playvalorant.com/favicon.ico" type="image/png">
+    
+    <style>
+        :root {
+            --val-red: #ff4655;
+            --val-dark: #0f1923;
+            --val-white: #ece8e1;
+            --val-gray: #383e3a;
+        }
+
+        body {
+            background-color: var(--val-dark);
+            color: var(--val-white);
+            font-family: 'DIN Next W01', 'Segoe UI', sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Tactical Header */
+        .header-box {
+            border-left: 4px solid var(--val-red);
+            padding-left: 20px;
+            margin-bottom: 40px;
+            text-align: left;
+            width: 80%;
+            max-width: 900px;
+        }
+
+        h1 {
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            font-size: 3rem;
+            margin: 0;
+            color: var(--val-white);
+        }
+
+        /* Valorant-style Button */
+        #discoverLocation {
+            background-color: var(--val-red);
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            position: relative;
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
+            transition: 0.3s;
+            margin-bottom: 30px;
+        }
+
+        #discoverLocation:hover {
+            padding: 18px 60px;
+            background-color: var(--val-white);
+            color: var(--val-dark);
+        }
+
+        /* Map Styling */
+        .map-frame {
+            position: relative;
+            border: 1px solid var(--val-gray);
+            padding: 10px;
+            background: rgba(255,255,255,0.05);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            filter: grayscale(0.5) contrast(1.2);
+            transition: 0.5s;
+        }
+
+        img:hover {
+            filter: grayscale(0);
+        }
+
+        /* Unique Custom Modal (Replaces Alert) */
+        #intelModal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--val-white);
+            color: var(--val-dark);
+            padding: 40px;
+            z-index: 100;
+            width: 400px;
+            border-right: 10px solid var(--val-red);
+            box-shadow: 20px 20px 0px rgba(0,0,0,0.5);
+        }
+
+        #intelModal h2 {
+            text-transform: uppercase;
+            margin-top: 0;
+            border-bottom: 2px solid var(--val-dark);
+            padding-bottom: 10px;
+        }
+
+        .close-btn {
+            background: var(--val-dark);
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            float: right;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 25, 35, 0.9);
+            z-index: 90;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-box">
+        <h1>Protocol // Intel</h1>
+        <p>IDENTIFY SECTOR OPERATIVES AND REGIONAL LANDMARKS</p>
+    </div>
+    
+    <button id="discoverLocation">Scan My Signature</button>
+
+    <div class="map-frame">
+        <img src="https://edube.org/uploads/media/default/0001/04/continents.jpg" usemap="#image-map" alt="Tactical Map">
+        <map name="image-map">
+            <area target="" alt="North America" title="Sector: NA" id="north-america" coords="386,283,41,17" shape="rect" href="javascript:void(0);">
+            <area target="" alt="South America" title="Sector: SA" id="south-america" coords="209,501,358,288" shape="rect" href="javascript:void(0);">
+            <area target="" alt="Europe" title="Sector: EU" id="europe" coords="391,68,505,217" shape="rect" href="javascript:void(0);">
+            <area target="" alt="Africa" title="Sector: AF" id="africa" coords="533,217,387,448" shape="rect" href="javascript:void(0);">
+            <area target="" alt="Asia" title="Sector: AS" id="asia" coords="893,153,506,1" shape="rect" href="javascript:void(0);">
+            <area target="" alt="Australia" title="Sector: OC" id="australia-and-oceania" coords="679,353,872,480" shape="rect" href="javascript:void(0);">
+        </map>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+    <div id="intelModal">
+        <button class="close-btn" onclick="closeModal()">X</button>
+        <small style="color: var(--val-red); font-weight: bold;">ENCRYPTED DATA // ACCESS GRANTED</small>
+        <h2 id="modalTitle">Continent</h2>
+        <p id="modalBody">Loading Intel...</p>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Data remains the same but formatted for the Valorant UI
+      const continentInfo = {
+        'north-america': { name: 'North America', agent: 'Brimstone / Viper', landmarks: 'Grand Canyon, Statue of Liberty' },
+        'south-america': { name: 'South America', agent: 'Raze / Reyna', landmarks: 'Machu Picchu, Amazon River' },
+        'europe': { name: 'Europe', agent: 'Killjoy / Sova', landmarks: 'Eiffel Tower, Colosseum' },
+        'africa': { name: 'Africa', agent: 'Cypher / Astra', landmarks: 'Pyramids, Table Mountain' },
+        'asia': { name: 'Asia', agent: 'Jett / Sage / Yoru', landmarks: 'Great Wall, Mt. Everest' },
+        'australia-and-oceania': { name: 'Oceania', agent: 'Skye', landmarks: 'Great Barrier Reef, Sydney Opera House' }
+      };
+
+      const modal = document.getElementById('intelModal');
+      const overlay = document.getElementById('overlay');
+
+      window.displayContinentInfo = function(continentId) {
+        const info = continentInfo[continentId];
+        if (info) {
+          document.getElementById('modalTitle').innerText = info.name;
+          document.getElementById('modalBody').innerHTML = `
+            <strong>Stationed Agents:</strong> ${info.agent}<br><br>
+            <strong>Regional Landmarks:</strong> ${info.landmarks}<br><br>
+            <span style="font-size: 0.8rem; color: #666;">COORDINATES ACQUIRED // MISSION ACTIVE</span>
+          `;
+          modal.style.display = 'block';
+          overlay.style.display = 'block';
+        }
+      };
+
+      window.closeModal = function() {
+        modal.style.display = 'none';
+        overlay.style.display = 'none';
+      };
+
+      document.querySelectorAll('area').forEach(area => {
+        area.addEventListener('click', function() {
+          displayContinentInfo(this.id);
+        });
+      });
+
+      // Geolocation - Simplified from teammate code
+      document.getElementById('discoverLocation').addEventListener('click', () => {
+        if ("geolocation" in navigator) {
+          navigator.geolocation.getCurrentPosition((position) => {
+            const lat = position.coords.latitude;
+            const lng = position.coords.longitude;
+            // Uses your teammate's logic function below
+            const continentId = determineContinentByGeo(lat, lng);
+            displayContinentInfo(continentId);
+          }, (error) => {
+            alert("SCAN FAILED: " + error.message);
+          });
+        }
+      });
+
+      function determineContinentByGeo(latitude, longitude) {
+        if (latitude > 35 && longitude > -10 && longitude < 40) return 'europe';
+        if (latitude < 0 && longitude > -80 && longitude < -34) return 'south-america';
+        if (latitude > 0 && longitude > -130 && longitude < -70) return 'north-america';
+        if (latitude > 5 && latitude < 60 && longitude > 40 && longitude < 180) return 'asia';
+        if (latitude > -35 && latitude < 35 && longitude > 10 && longitude < 50) return 'africa';
+        if (latitude < -10 && longitude > 110 && longitude < 180) return 'australia-and-oceania';
+        return null;
+      }
+    });
+    </script>
+</body>
+</html>
